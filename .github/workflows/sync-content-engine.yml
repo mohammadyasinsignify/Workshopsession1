@@ -29,7 +29,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: github/cse-content-engine
-          token: ${{ secrets.GH_AW_GITHUB_TOKEN }}
+          token: ${{ secrets.GH_AW_GITHUB_MCP_SERVER_TOKEN || secrets.GH_AW_GITHUB_TOKEN || github.token }}
           path: cse-content-engine
 
       - name: Set up Node.js
@@ -47,7 +47,7 @@ jobs:
         uses: peter-evans/create-pull-request@v7
         with:
           path: cse-content-engine
-          token: ${{ secrets.GH_AW_GITHUB_TOKEN }}
+          token: ${{ secrets.GH_AW_GITHUB_MCP_SERVER_TOKEN || secrets.GH_AW_GITHUB_TOKEN || github.token }}
           commit-message: "Update Copilot CLI for Beginners content"
           title: "Update Copilot CLI for Beginners content"
           body: |
